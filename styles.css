@@ -202,6 +202,20 @@ body.is-loading > *:not(.spinner-container) {
   border-color: #2196f3;
   animation: pulse-blue 1.5s infinite alternate;
 }
+#donate-archie {
+  background: #086f50;
+  color: #fff;
+  border-color: #0b9a70;
+  animation: pulse-green 1.5s infinite alternate;
+}
+@keyframes pulse-green {
+  from {
+    box-shadow: 0 0 10px #0b9a70;
+  }
+  to {
+    box-shadow: 0 0 25px #0b9a70;
+  }
+}
 @keyframes pulse-red {
   from {
     box-shadow: 0 0 10px #f44336;
@@ -303,6 +317,9 @@ body.is-loading > *:not(.spinner-container) {
 }
 .bar-fill[data-color="#1565c0"] {
   background: linear-gradient(180deg, #2196f3 0%, #1565c0 100%);
+}
+.bar-fill[data-color="#086f50"] {
+  background: linear-gradient(180deg, #0b9a70 0%, #086f50 100%);
 }
 
 .bar-fill::before {
@@ -437,7 +454,7 @@ body.is-loading > *:not(.spinner-container) {
   .leaderboard {
     display: grid;
     height: calc(100vh - 20rem);
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: 1fr auto auto;
 
     gap: 7.5vw;

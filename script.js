@@ -1,5 +1,5 @@
 /* hi this was made by Jake if u see this then ur cool */
-const endDate = new Date("2025-12-19T23:59:59").getTime();
+const endDate = new Date("2026-12-18T23:59:59").getTime();
 function updateCountdown() {
   const now = Date.now();
   const diff = endDate - now;
@@ -39,13 +39,22 @@ const schools = [
     cans: 0,
     logo: "https://th.bing.com/th/id/OIP.VIQM1HgTUuP3fZVgMsd8HwHaFj?w=206&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
   },
+  {
+    name: "Archie High School",
+    color: "#086f50",
+    amount: 0,
+    cans: 0,
+    logo: "https://assets.scorebooklive.com/uploads/production/school/13444/image/F5F3AD35-C3F4-4898-A1E1-555ACB76061C.png",
+  },
 ];
 
 const schoolUrls = {
   "Redwood High School":
     "https://funddrives.sfmfoodbank.org/general/redwood-merry-meals",
   "Tam High School":
-    "https://funddrives.sfmfoodbank.org/general/tam-high-dollars-for-dishes",
+    "https://funddrives.sfmfoodbank.org/general/scouting-for-food-2023---golden-gate-district",
+  "Archie High School":
+    "https://funddrives.sfmfoodbank.org/general/15th-annual-holiday-sf-turkey-drive-at-st-emydius"
 };
 
 const corsurl = "https://merrymeals.piguyraspberry.workers.dev";
@@ -53,7 +62,7 @@ const leaderboard = document.getElementById("leaderboard");
 const mainContent = document.body;
 const loadingSpinner = document.getElementById("loading-spinnerthing");
 
-async function fetchAndParseAmount(ourl) {
+/*async function fetchAndParseAmount(ourl) {
   const urlWithParams = `${corsurl}?url=${encodeURIComponent(ourl)}`;
 
   try {
@@ -69,6 +78,62 @@ async function fetchAndParseAmount(ourl) {
   } catch (error) {
     console.error(`Failed to connect to Worker:`, error);
     return 0;
+  }
+}*/
+
+//v2 logic
+/*async function fetchAndParseAmount(ourl) {
+  try {
+    const response = await fetch(ourl, {
+      credentials: "include",
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const html = await response.text();
+    const match = html.match(/para\.raised\s*=\s*([\d.]+)/);
+
+    if (match) {
+      return Number(match[1]);
+    }
+
+    console.error(`Could not find donation amount for ${ourl}`);
+    return 0;
+  } catch (error) {
+    console.error(`Failed to fetch donation amount:`, error);
+    return 0;
+  }
+}*/
+//v3 times the charm
+// Updated server endpoint from your Tailscale URL
+const serverEndpoint = "https://mmhome.tailfef6e7.ts.net/";
+
+// Replaced fetchAndParseAmount to pull directly from your custom server JSON response
+async function fetchAndParseAmount() {
+  try {
+    const response = await fetch(serverEndpoint, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    // The server returns: { updatedAt: ..., amounts: { "School Name": amount, ... } }
+    if (data && data.amounts) {
+      schools.forEach((school) => {
+        if (data.amounts[school.name] !== undefined) {
+          school.amount = data.amounts[school.name];
+        }
+      });
+    }
+  } catch (error) {
+    console.error(`Failed to fetch amounts from server:`, error);
   }
 }
 
@@ -191,7 +256,7 @@ function renderLeaderboard() {
 }
 
 // data fetching (many tutorials were used)
-async function fetchAmountsAndRender() {
+/*async function fetchAmountsAndRender() {
   if (loadingSpinner) {
     loadingSpinner.classList.add("active");
   }
@@ -217,6 +282,36 @@ async function fetchAmountsAndRender() {
     mainContent.classList.remove("is-loading");
   });
 }
+window.addEventListener("resize", renderLeaderboard);
+fetchAmountsAndRender();*/
+//v3 times the charm
+async function fetchAmountsAndRender() {
+  if (loadingSpinner) {
+    loadingSpinner.classList.add("active");
+  }
+
+  const cansData = await fetchCansData();
+  const cansMap = new Map(cansData.map((item) => [item.name, item.cans]));
+
+  // Fetch online amounts from your server endpoint
+  await fetchAndParseAmount();
+
+  // Assign cans data to each school
+  schools.forEach((school) => {
+    school.cans = cansMap.get(school.name) || 0;
+  });
+
+  renderLeaderboard();
+
+  requestAnimationFrame(() => {
+    if (loadingSpinner) {
+      loadingSpinner.classList.remove("active");
+    }
+
+    mainContent.classList.remove("is-loading");
+  });
+}
+
 window.addEventListener("resize", renderLeaderboard);
 fetchAmountsAndRender();
 
