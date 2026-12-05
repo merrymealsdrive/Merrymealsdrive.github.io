@@ -158,6 +158,13 @@ async function fetchCansData() {
 function renderLeaderboard() {
   leaderboard.innerHTML = "";
 
+  // Ensure all monetary values always display 2 decimal places
+  const money = (value) =>
+    Number(value || 0).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
   const totalAmounts = schools.map((s) => s.amount + s.cans);
   const max = Math.max(...totalAmounts);
 
@@ -192,10 +199,10 @@ function renderLeaderboard() {
     const amount = document.createElement("div");
     amount.className = "school-amount";
     amount.innerHTML = `
-        Total: $${totalDonation.toLocaleString()}
+        Total: $${money(totalDonation)}
         <br>
         <span style="font-size: 0.7em; font-weight: 400; opacity: 0.8;">
-          Cans: $${s.cans.toLocaleString()}  | Online: $${s.amount.toLocaleString()}
+          Cans: $${money(s.cans)} | Online: $${money(s.amount)}
         </span>
     `;
 
