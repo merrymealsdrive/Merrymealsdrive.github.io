@@ -108,11 +108,9 @@ const loadingSpinner = document.getElementById("loading-spinnerthing");
   }
 }*/
 //v3 times the charm
-// Updated server endpoint from your Tailscale URL
 const serverEndpoint = "https://mmhome.tailfef6e7.ts.net/";
 
-// Replaced fetchAndParseAmount to pull directly from your custom server JSON response
-async function fetchAndParseAmount() {
+/*async function fetchAndParseAmount() {
   try {
     const response = await fetch(serverEndpoint, {
       cache: "no-store",
@@ -124,7 +122,6 @@ async function fetchAndParseAmount() {
 
     const data = await response.json();
     
-    // The server returns: { updatedAt: ..., amounts: { "School Name": amount, ... } }
     if (data && data.amounts) {
       schools.forEach((school) => {
         if (data.amounts[school.name] !== undefined) {
@@ -135,6 +132,14 @@ async function fetchAndParseAmount() {
   } catch (error) {
     console.error(`Failed to fetch amounts from server:`, error);
   }
+}*/
+
+async function fetchAndParseAmount() {
+  //for final amts
+  const schoolsParse = JSON.parse(jsonString);
+  schoolsParse.find(item => item.name === "Redwood High School").amount = 3407.2;
+  schoolsParse.find(item => item.name === "Redwood High School").amount = 1249.4;
+  schoolsParse.find(item => item.name === "Redwood High School").amount = 789.6;
 }
 
 const cansDataEndpoint =
@@ -158,7 +163,7 @@ async function fetchCansData() {
 function renderLeaderboard() {
   leaderboard.innerHTML = "";
 
-  // Ensure all monetary values always display 2 decimal places
+  // makin sure all money values always display 2 decimal places
   const money = (value) =>
     Number(value || 0).toLocaleString("en-US", {
       minimumFractionDigits: 2,
