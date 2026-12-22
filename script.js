@@ -138,8 +138,8 @@ async function fetchAndParseAmount() {
   //for final amts
   const schoolsParse = JSON.parse(schools);
   schoolsParse.find(item => item.name === "Redwood High School").amount = 3407.2;
-  schoolsParse.find(item => item.name === "Redwood High School").amount = 1249.4;
-  schoolsParse.find(item => item.name === "Redwood High School").amount = 789.6;
+  schoolsParse.find(item => item.name === "Tam High School").amount = 1249.4;
+  schoolsParse.find(item => item.name === "Archie High School").amount = 789.6;
 }
 
 const cansDataEndpoint =
