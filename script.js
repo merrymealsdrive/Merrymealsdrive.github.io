@@ -136,10 +136,10 @@ const serverEndpoint = "https://mmhome.tailfef6e7.ts.net/";
 
 async function fetchAndParseAmount() {
   //for final amts
-  const schoolsParse = JSON.parse(schools);
-  schoolsParse.find(item => item.name === "Redwood High School").amount = 3407.2;
-  schoolsParse.find(item => item.name === "Tam High School").amount = 1249.4;
-  schoolsParse.find(item => item.name === "Archie High School").amount = 789.6;
+  //const schoolsParse = JSON.parse(schools); WHAT IS THIS IM GENUINELY IDIODIC...
+  schools.find(item => item.name === "Redwood High School").amount = 3407.2;
+  schools.find(item => item.name === "Tam High School").amount = 1249.4;
+  schools.find(item => item.name === "Archie High School").amount = 789.6;
 }
 
 const cansDataEndpoint =
